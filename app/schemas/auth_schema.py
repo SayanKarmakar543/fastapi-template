@@ -1,6 +1,6 @@
 from pydantic import BaseModel, EmailStr
 from uuid import UUID
-from app.models.enums import Role
+from app.models.enums import UserRole
 from typing import Literal
 
 class LoginRequest(BaseModel):
@@ -16,7 +16,7 @@ class RegisterRequest(BaseModel):
 class TokenPayload(BaseModel):
     sub: EmailStr
     id: UUID
-    role: Role
+    role: UserRole = UserRole.USER
     exp: int
 
 class RefreshTokenRequest(BaseModel):
